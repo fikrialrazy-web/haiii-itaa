@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Itaa ❤️</title>
+    <!-- Google Fonts untuk font estetik -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #ffeef2;
+            --main-color: #ff6b8b;
+            --text-color: #4a4a4a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Kontainer Utama */
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            animation: fadeInUp 1.5s ease;
+        }
+
+        /* Foto Profil Lingkar / Galeri */
+        .foto-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+        }
+
+        .foto-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--main-color);
+            box-shadow: 0 5px 15px rgba(255, 107, 139, 0.3);
+        }
+
+        /* Musik Kontrol Bulat */
+        .music-box {
+            margin: 15px 0;
+        }
+
+        .btn-music {
+            background: var(--main-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 107, 139, 0.4);
+            transition: 0.3s;
+        }
+
+        .btn-music:hover {
+            transform: scale(1.05);
+        }
+
+        /* Tipografi */
+        h1 {
+            font-family: 'Sacramento', cursive;
+            font-size: 3.5rem;
+            color: var(--main-color);
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .pesan {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        /* Efek Dekorasi Hati */
+        .hearts {
+            font-size: 24px;
+            color: var(--main-color);
+            animation: pulse 1.2s infinite;
+        }
+
+        /* Animasi */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Tag (Ganti link musik di bawah) -->
+    <audio id="mySong" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="card">
+        <!-- Foto Itaa -->
+        <div class="foto-container">
+            <!-- Ganti 'itaa.jpg' dengan nama file fotomu nanti -->
+            <img id="fotoItaa" src="itaa.jpg" alt="Foto Itaa">
+        </div>
+
+        <h1>Happy Birthday</h1>
+        <h2>Untuk Itaa Tersayang ✨</h2>
+        
+        <!-- Tombol Musik (Sangat penting karena kebijakan browser sekarang melarang autoplay musik tanpa interaksi) -->
+        <div class="music-box">
+            <button class="btn-music" onclick="playMusic()">🎵 Putar Musik</button>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+
+        <!-- Teks Surat Romantis -->
+        <p class="pesan">
+            Selamat ulang tahun yang paling manis buat kamu, Itaa. Di hari yang spesial ini, aku cuma mau bilang terima kasih sudah hadir dan jadi bagian paling indah dalam hidup aku. Semoga semua mimpi dan kebaikan selalu menyertai setiap langkah kamu. Tetap jadi Itaa yang aku kenal ya. I love you more than words can say. ❤️
+        </p>
+
+        <div class="hearts">💖✨💖</div>
+    </div>
+
+    <script>
+        // Fungsi Play / Pause Musik
+        function playMusic() {
+            var song = document.getElementById("mySong");
+            var btn = document.querySelector(".btn-music");
+            
+            if (song.paused) {
+                song.play();
+                btn.innerHTML = "⏸️ Jeda Musik";
+            } else {
+                song.pause();
+                btn.innerHTML = "🎵 Putar Musik";
+            }
+        }
+
+        // Variasi: Bisa menambahkan auto-slide foto jika file fotonya ada banyak
+        let fotoArray = ["itaa.jpg", "itaa2.jpg", "itaa3.jpg"]; // Tambah nama file foto di sini jika ada banyak
+        let indeks = 0;
+        
+        if(fotoArray.length > 1 && fotoArray[1] !== "itaa2.jpg") {
+            setInterval(() => {
+                indeks = (indeks + 1) % fotoArray.length;
+                document.getElementById("fotoItaa").src = fotoArray[indeks];
+            }, 3000); // Foto berganti setiap 3 detik
+        }
+    </script>
+</body>
+</html>
